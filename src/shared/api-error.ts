@@ -36,8 +36,9 @@ export function authHint(
 ): string {
     if (status === 401) {
         return (
-            " The access token is missing or expired; re-authenticate " +
-            "(restart the MCP server) and retry."
+            " The access token was rejected even after a fresh login; check " +
+            "the OAuth client's credentials have not been revoked or changed " +
+            "(restart the MCP server once they are corrected) and retry."
         );
     }
     if (status === 403) {

@@ -18,6 +18,7 @@ import { getPrompts } from "./tools/get-prompts.ts";
 import { orgDetails } from "./tools/org-details.ts";
 import { searchInFlow } from "./tools/search-in-flow.ts";
 import { testBotFlow } from "./tools/test-bot-flow.ts";
+import { keepTokenFresh } from "./utilities/keep-token-fresh.ts";
 
 /**
  * Writes the message synchronously before exiting: console.error to a pipe is
@@ -166,7 +167,8 @@ void (async () => {
     } else {
         const client = platformClient.ApiClient.instance;
         client.setEnvironment(envVars.GENESYS_REGION);
-        await client.loginClientCredentialsGrant(
+        await keepTokenFresh(
+            client,
             envVars.GENESYS_CLIENT_ID,
             envVars.GENESYS_CLIENT_SECRET,
         );

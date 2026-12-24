@@ -120,9 +120,10 @@ function describeFailure(
     if (status === 401) {
         return (
             `Not authenticated with Genesys Cloud (401) fetching ${subject}: ` +
-            "the access token is missing or expired. The flow may well exist — " +
-            "re-authenticate (restart the MCP server) and retry rather than " +
-            "concluding anything about the flow."
+            "the access token was rejected even after a fresh login; check the " +
+            "OAuth client's credentials have not been revoked or changed. The " +
+            "flow may well exist — correct the credentials, restart the MCP " +
+            "server and retry rather than concluding anything about the flow."
         );
     }
     if (status === 403) {
